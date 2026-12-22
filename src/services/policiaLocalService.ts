@@ -1,4 +1,5 @@
 import { supabase } from '../../supabase';
+import { auditoriaActiva } from '../micro/audit';
 import { 
   PLMunicipi, 
   PLTema, 
@@ -601,7 +602,7 @@ export async function recordPLUserAnswer(
     };
 
     // Guardar a Supabase
-    await supabase.from('pl_user_progression').upsert(updatedRecord);
+    if (!auditoriaActiva()) await supabase.from('pl_user_progression').upsert(updatedRecord);
 
     // Guardar a local
     allProgress[temaId] = updatedRecord;

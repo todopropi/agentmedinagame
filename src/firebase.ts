@@ -1,3 +1,4 @@
+import { auditoriaActiva } from './micro/audit';
 import { initializeApp, getApps, FirebaseApp } from 'firebase/app';
 import { 
   getAuth, 
@@ -359,7 +360,7 @@ export async function syncUserProfileUpdate(updated: Partial<UserProfile> & { ui
 
   saveStoredLocalUser(merged);
 
-  if (isFirebaseConfigured && db) {
+  if (isFirebaseConfigured && db && !auditoriaActiva()) {
     try {
       await setDoc(doc(db, 'users', merged.uid), merged, { merge: true });
     } catch (e) {}

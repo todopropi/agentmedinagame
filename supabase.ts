@@ -1,4 +1,5 @@
 // Cliente Supabase conectado a: https://wlavcwifxmtwewhakjqg.supabase.co
+import { auditoriaActiva } from './src/micro/audit';
 import { createClient } from '@supabase/supabase-js';
 
 export const SUPABASE_URL = 'https://wlavcwifxmtwewhakjqg.supabase.co';
@@ -25,6 +26,7 @@ export async function syncSupabaseProfile(user: {
   equippedShieldId?: string;
 }) {
   try {
+    if (auditoriaActiva()) return null; // mode auditoria: només lectura
     const userId = user.uid || user.id || '';
     if (!userId) return null;
 
@@ -174,6 +176,7 @@ export async function fetchSupabaseProfile(userId: string) {
  */
 export async function syncSupabaseUserGameData(userId: string, data: Record<string, any>) {
   try {
+    if (auditoriaActiva()) return null; // mode auditoria: només lectura
     if (!userId) return null;
     const recordId = `user_data_${userId}`;
 
@@ -260,6 +263,7 @@ export async function syncSupabaseOcaProgress(params: {
   activeQuestionState?: any | null;
 }) {
   try {
+    if (auditoriaActiva()) return null; // mode auditoria: només lectura
     if (!params.userId) return null;
     const recordId = `oca_progress_${params.userId}`;
 
@@ -1897,6 +1901,7 @@ export function subscribeToOfficialRanks(onUpdate: (ranks: any[]) => void) {
  */
 export async function syncSupabaseUserProgression(userId: string, data: Record<string, any>) {
   try {
+    if (auditoriaActiva()) return null; // mode auditoria: només lectura
     if (!userId) return null;
 
     // 1. Guardar a la taula dedicada 'user_progression' (només actualitzar camps definits per no sobreescriure amb arrays buits)

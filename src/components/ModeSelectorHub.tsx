@@ -21,7 +21,7 @@ import {
 
 interface ModeSelectorHubProps {
   user: UserProfile;
-  onSelectMode: (mode: 'estudi' | 'fisiques' | 'policia_local') => void;
+  onSelectMode: (mode: 'joc' | 'estudi' | 'fisiques' | 'policia_local') => void;
   onLogout: () => void;
 }
 
@@ -86,6 +86,13 @@ export const ModeSelectorHub: React.FC<ModeSelectorHubProps> = ({
           <p className="text-slate-400 text-xs sm:text-sm">
             Quina àrea de la teva preparació vols entrenar avui?
           </p>
+          <button
+            type="button"
+            onClick={() => onSelectMode('joc')}
+            className="mt-3 w-full min-h-12 px-5 py-3 bg-amber-500 text-slate-950 font-bold rounded-md cursor-pointer"
+          >
+            Torna a les 15 preguntes d'avui
+          </button>
         </div>
 
         {/* Banner de recuperació si hi ha un entrenament actiu en curs */}

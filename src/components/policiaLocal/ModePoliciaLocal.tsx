@@ -204,7 +204,7 @@ export const ModePoliciaLocal: React.FC<ModePoliciaLocalProps> = ({
         </div>
 
         {/* BARRA DE SUB-PESTANYES */}
-        <div className="max-w-6xl w-full mx-auto px-3.5 sm:px-6 flex gap-1 sm:gap-2 overflow-x-auto no-scrollbar pt-1 pb-2">
+        <div className="max-w-6xl w-full mx-auto px-3.5 sm:px-6 flex flex-wrap gap-1 sm:gap-2 pt-1 pb-2">
           <button
             type="button"
             onClick={() => setActiveTab('municipis')}

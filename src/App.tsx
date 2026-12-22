@@ -54,6 +54,7 @@ import confetti from 'canvas-confetti';
 import { Upload, Sparkles, AlertCircle, Copy, Check, X, ShieldAlert, Megaphone, Flame, CheckCircle2, TrendingUp, BookOpen, Dumbbell, Layers, LogOut, Building2 } from 'lucide-react';
 import { ModeFisiques } from './components/ModeFisiques';
 import { ModeSelectorHub } from './components/ModeSelectorHub';
+import { ModeJoc } from './micro/ModeJoc';
 import { ModePoliciaLocal } from './components/policiaLocal/ModePoliciaLocal';
 import { OfficialEmblem } from './components/OfficialEmblem';
 import { fetchPhysicalDataFromCloud } from './utils/physicalStorage';
@@ -76,7 +77,7 @@ export default function App() {
       return false;
     }
   });
-  const [mainMode, setMainMode] = useState<'hub' | 'estudi' | 'fisiques' | 'policia_local'>(() => {
+  const [mainMode, setMainMode] = useState<'joc' | 'hub' | 'estudi' | 'fisiques' | 'policia_local'>(() => {
     try {
       // 1. Si hi ha un entrenament actiu en curs a físiques (press de banca o cursa), restaurar directament
       const pbActive = localStorage.getItem('agent_medina_active_pb_workout');
@@ -99,12 +100,9 @@ export default function App() {
         } catch {}
       }
 
-      // 2. Si no, restaurar l'últim mode que l'usuari tenia obert
-      const saved = localStorage.getItem('agent_medina_main_mode');
-      if (saved === 'estudi' || saved === 'fisiques' || saved === 'policia_local') return saved;
-      if (saved === 'hub') return 'hub';
     } catch (e) {}
-    return 'hub';
+    // 2. Si no, sempre les microsessions: obrir l'app és un sol botó, sense menús previs
+    return 'joc';
   });
   const [activeTab, setActiveTab] = useState<ActiveTab>(() => {
     try {
@@ -1355,6 +1353,10 @@ export default function App() {
     } : null);
     setShowSubscriptionModal(false);
   };
+
+  if (mainMode === 'joc') {
+    return <ModeJoc uid={currentUser.uid} onAltres={() => setMainMode('hub')} />;
+  }
 
   if (mainMode === 'hub') {
     return (

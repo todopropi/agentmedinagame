@@ -1,5 +1,6 @@
 import { supabase } from '../../supabase';
 import { db } from '../firebase';
+import { auditoriaActiva } from '../micro/audit';
 import { doc, getDoc, setDoc } from 'firebase/firestore';
 
 export interface PhysicalScoreRecord {
@@ -270,6 +271,8 @@ export async function syncPhysicalDataToCloud(
   // Assegurar neteja total d'elements esborrats
   const records = rawRecords.filter(r => r && r.id && !deletedSet.has(r.id));
   const sessions = rawSessions.filter(s => s && s.id && !deletedSet.has(s.id));
+
+  if (auditoriaActiva()) return; // mode auditoria: només lectura
 
   // 1. Sincronització immediata al servidor de Node.js Express de l'aplicació
   try {
